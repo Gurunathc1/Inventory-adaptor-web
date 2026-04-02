@@ -1,0 +1,70 @@
+<div class="save-destination-container">
+  <h2>💾 Save Sheet to Destination</h2>
+
+  <div class="form-group">
+    <label>MongoDB URL:</label>
+    <input type="text" [(ngModel)]="mongoUrl" placeholder="mongodb://..." />
+  </div>
+
+  <div class="form-group">
+    <label>Inventory Collection:</label>
+    <input type="text" [(ngModel)]="inventoryCollection" placeholder="e.g., inventory" />
+  </div>
+
+  <div class="form-group">
+    <label>Mapping Collection:</label>
+    <input type="text" [(ngModel)]="mappingCollection" placeholder="e.g., mapping" />
+  </div>
+
+  <!-- Sheet selection -->
+  <div class="sheet-selection">
+    <label>Select Sheet:</label>
+    <div class="sheet-grid">
+      <div 
+        *ngFor="let sheet of sheets" 
+        class="sheet-card" 
+        [class.selected]="sheet.selected"
+        (click)="selectSheet(sheet)"
+      >
+        <span class="sheet-name">{{ sheet.name }}</span>
+        <div class="checkmark" *ngIf="sheet.selected">✔</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save button -->
+  <div class="action-btn">
+    <button (click)="saveData()" [disabled]="saving">
+      <span *ngIf="!saving">💾 Save Selected Sheet</span>
+      <span *ngIf="saving">⏳ Saving... {{progress}}%</span>
+    </button>
+  </div>
+
+  <!-- Retry failed rows button -->
+  <div *ngIf="failedRows.length > 0" class="action-btn">
+    <button (click)="retryFailedRows()">🔄 Retry Failed Rows ({{failedRows.length}})</button>
+  </div>
+
+  <!-- Progress bar -->
+  <div *ngIf="saving" class="progress-bar">
+    <div class="progress" [style.width.%]="progress"></div>
+  </div>
+
+  <!-- Batch results -->
+  <div *ngIf="batchResults.length" class="batch-results">
+    <div *ngFor="let r of batchResults" class="batch-line" [ngClass]="{'success': r.includes('✅'), 'failure': r.includes('❌')}">
+      {{ r }}
+    </div>
+  </div>
+
+  <!-- Failed rows display -->
+  <div *ngIf="failedRows.length" class="failed-rows">
+    <h3>❌ Failed Rows</h3>
+    <pre>{{ failedRows | json }}</pre>
+  </div>
+
+  <!-- Final summary -->
+  <div *ngIf="finalSummary" class="final-summary">
+    {{ finalSummary }}
+  </div>
+</div>

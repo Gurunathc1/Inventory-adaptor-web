@@ -1,0 +1,54 @@
+<div class="edit-field-container">
+  <h2>✏️ Edit Sheet Fields</h2>
+
+  <div class="sheet-select">
+    <label>Select Sheet:</label>
+    <select (change)="onSheetSelect($event)">
+      <option value="">-- Select Sheet --</option>
+      <option *ngFor="let sheet of sheets" [value]="sheet.name">{{ sheet.name }}</option>
+    </select>
+  </div>
+
+  <div *ngIf="selectedSheet" class="columns-section">
+    <h3>{{ selectedSheet.name }} Columns</h3>
+
+    <table class="columns-table">
+      <thead>
+        <tr>
+          <th>Column</th>
+          <th>Rename</th>
+          <th>Data Type</th>
+          <th>Format</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let col of selectedSheet.columns">
+          <td>{{ col }}</td>
+
+          <!-- Rename -->
+          <td>
+            <input type="text" [(ngModel)]="newColumnName[col]" placeholder="New Name" />
+          </td>
+
+          <!-- Type -->
+          <td>
+            <select [(ngModel)]="newColumnType[col]">
+              <option *ngFor="let type of dataTypes" [value]="type">{{ type }}</option>
+            </select>
+          </td>
+
+          <!-- Format -->
+          <td *ngIf="newColumnType[col]">
+            <select [(ngModel)]="newColumnFormat[col]">
+              <option *ngFor="let f of getFormatsForType(newColumnType[col])" [value]="f">{{ f }}</option>
+            </select>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="save-btn-container">
+      <button (click)="saveAllChanges()">💾 Save All Changes</button>
+    </div>
+  </div>
+</div>

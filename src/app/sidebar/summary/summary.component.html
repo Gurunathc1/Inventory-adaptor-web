@@ -1,0 +1,97 @@
+<div class="summary-container">
+  <h2>📊 Upload Summary</h2>
+
+  <!-- Inputs Section with Dropdowns -->
+  <div class="inputs">
+    <select [(ngModel)]="url">
+      <option value="">-- Select MongoDB URL --</option>
+      <option *ngFor="let u of usedUrls" [value]="u">{{ u }}</option>
+    </select>
+
+    <select [(ngModel)]="inventoryCollection">
+      <option value="">-- Select Inventory Collection --</option>
+      <option *ngFor="let inv of usedInventoryCollections" [value]="inv">{{ inv }}</option>
+    </select>
+
+    <select [(ngModel)]="mappingCollection">
+      <option value="">-- Select Mapping Collection --</option>
+      <option *ngFor="let map of usedMappingCollections" [value]="map">{{ map }}</option>
+    </select>
+
+    <button (click)="fetchLastUploads()">📂 Fetch Last 10 Uploads</button>
+  </div>
+
+  <div *ngIf="loadingHistory" class="loading">⏳ Loading upload history...</div>
+
+  <!-- History Table -->
+  <div *ngIf="histories.length" class="history-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Sheet</th>
+          <th>Total Rows</th>
+          <th>Inserted</th>
+          <th>Failed</th>
+          <th>Mapping</th>
+          <th>Uploaded At</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let h of histories">
+          <tr class="history-row">
+            <td>{{ h.sheetName }}</td>
+            <td>{{ h.totalRows }}</td>
+            <td>{{ h.totalInserted }}</td>
+            <td>{{ h.totalFailed }}</td>
+            <td>{{ h.mappingStatus }}</td>
+            <td>{{ formatDate(h.createdAt) }}</td>
+            <td>
+              <button class="btn-view" (click)="showData(h)">View Data</button>
+              <button class="btn-view" (click)="showMapping(h)">View Mapping</button>
+            </td>
+          </tr>
+
+          <!-- Inline Data -->
+          <tr *ngIf="openDataId === h.uploadRunId">
+            <td colspan="7">
+              <div class="inline-container">
+                <button class="close-btn" (click)="showData(h)">✖</button>
+                <div *ngIf="loadingData" class="loading">⏳ Loading Data...</div>
+                <div *ngIf="!loadingData && displayedData.length">
+                  <table class="inline-table">
+                    <thead>
+                      <tr>
+                        <th *ngFor="let key of displayedData[0] | keyvalue">{{ key.key }}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let row of displayedData">
+                        <td *ngFor="let key of row | keyvalue">{{ key.value }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div *ngIf="!loadingData && !displayedData.length">No data found.</div>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Inline Mapping -->
+          <tr *ngIf="openMappingId === h.uploadRunId">
+            <td colspan="7">
+              <div class="inline-container">
+                <button class="close-btn" (click)="showMapping(h)">✖</button>
+                <div *ngIf="loadingData" class="loading">⏳ Loading Mapping...</div>
+                <div *ngIf="!loadingData && displayedMapping">
+                  <pre>{{ displayedMapping | json }}</pre>
+                </div>
+                <div *ngIf="!loadingData && !displayedMapping">No mapping found.</div>
+              </div>
+            </td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+</div>

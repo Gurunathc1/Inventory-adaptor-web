@@ -1,0 +1,22 @@
+<nav class="navbar">
+  <!-- Left: Logo and App Name -->
+  <div class="navbar-left">
+    <img src="../assets/exto-logo.png" alt="App Logo" class="logo" />
+    <h2>Inventory Dashboard</h2>
+  </div>
+
+  <!-- Right: Profile and Logout -->
+  <div class="navbar-right">
+    <div class="profile" (click)="toggleDropdown()">
+      <img src="Inventory-Adapter\src\assets\logo.png" alt="User Avatar" class="avatar" />
+
+      <!-- Dropdown -->
+      <div class="dropdown" *ngIf="showDropdown">
+        <p><strong> {{ user.email }}</strong></p>
+        <p><strong> {{ user.role }}</strong></p>
+      </div>
+    </div>
+
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+</nav>

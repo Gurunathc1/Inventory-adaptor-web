@@ -1,0 +1,117 @@
+/* Full-page layout with background */
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+
+  background-image: url('./img02.jpg'); /* 👈 update file name as per your image */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* Optional dim overlay for better contrast */
+  background-color: rgba(0, 0, 0, 0.4);
+  background-blend-mode: darken;
+
+  padding: 20px;
+}
+
+/* Container styling */
+.auth-container {
+  width: 100%;
+  max-width: 480px; /* slightly wider than default */
+  margin: 0 auto;
+  padding: 40px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.9); /* translucent background */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  font-family: Arial, sans-serif;
+  color: #333;
+  backdrop-filter: blur(4px);
+}
+
+/* Heading */
+.auth-container h2 {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 26px;
+  font-weight: 600;
+  color: #222;
+}
+
+/* Form groups */
+.form-group {
+  margin-bottom: 16px;
+}
+
+/* Labels */
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+/* Inputs */
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 5px rgba(74, 144, 226, 0.3);
+}
+
+/* Buttons */
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #4a90e2;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+button:hover {
+  background-color: #357ab8;
+  transform: translateY(-2px);
+}
+
+/* Messages */
+.message {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 10px;
+  color: #333;
+}
+
+/* Switch link */
+.switch {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 15px;
+}
+
+.switch button {
+  background: none;
+  color: #4a90e2;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+.switch button:hover {
+  text-decoration: underline;
+}
+

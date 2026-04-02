@@ -1,0 +1,122 @@
+/* Full-page background */
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+
+  background-image: url('./img02.jpg'); /* 👈 Update path if needed */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  backdrop-filter: brightness(0.85);
+  padding: 20px; /* gives breathing room on small screens */
+}
+
+/* Auth form container */
+.auth-container {
+  width: 100%;
+  max-width: 420px; /* ⬅️ wider than before (was 400px) */
+  padding: 40px 45px;
+  border-radius: 14px;
+  background-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #333;
+  transition: transform 0.3s ease;
+}
+
+.auth-container:hover {
+  transform: translateY(-3px);
+}
+
+/* Heading */
+.auth-container h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 28px;
+  font-weight: 600;
+  color: #222;
+}
+
+/* Form fields */
+.form-group {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #bbb;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+}
+
+/* Buttons */
+button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background-color: #4a90e2;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background-color: #357ab8;
+  transform: scale(1.02);
+}
+
+/* Error + messages */
+.error {
+  color: #e74c3c;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.message {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 12px;
+  color: #333;
+}
+
+/* Switch link */
+.switch {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 15px;
+}
+
+.switch button {
+  background: none;
+  color: #4a90e2;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+.switch button:hover {
+  text-decoration: underline;
+}

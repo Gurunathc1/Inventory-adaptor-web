@@ -1,0 +1,99 @@
+<div class="file-upload-container">
+  <h2 class="title">📂 Upload Excel / CSV File</h2>
+
+  <!-- File Upload -->
+  <div class="upload-box">
+    <label class="file-label">
+      <input type="file" (change)="onFileSelected($event)" hidden />
+      <span class="upload-btn">Choose File</span>
+    </label>
+    <span *ngIf="fileName" class="file-name">{{ fileName }}</span>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">⏳ Reading file...</div>
+
+  <!-- Sheet Selection -->
+  <div *ngIf="sheets.length" class="sheet-preview">
+    <h3>📄 Sheet Preview</h3>
+    <div class="sheet-list">
+      <div *ngFor="let sheet of sheets" class="sheet-item">
+        <label>
+          <input type="checkbox" [(ngModel)]="sheet.selected" />
+          <span>{{ sheet.name }}</span>
+        </label>
+      </div>
+    </div>
+    <button [disabled]="!canDisplaySheets" (click)="displaySheets()" class="btn-primary">
+      Display Sheets
+    </button>
+  </div>
+
+  <!-- Selected Sheets Table -->
+  <div *ngFor="let sheet of selectedSheets" class="sheet-section">
+    <div class="sheet-header">
+      <h4>{{ sheet.name }}</h4>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-container">
+      <div class="filters-row">
+        <div class="filter-tags">
+          <span *ngFor="let f of filters[sheet.name]; let i = index" class="filter-tag">
+            {{ f.column }} = "{{ f.value }}"
+            <button (click)="removeFilter(sheet.name, i)" class="remove-btn">&times;</button>
+          </span>
+
+          <div *ngIf="showFilterUI[sheet.name]" class="inline-filter">
+            <select [(ngModel)]="newFilterColumn[sheet.name]" class="filter-select">
+              <option *ngFor="let col of sheet.columns" [value]="col">{{ col }}</option>
+            </select>
+
+            <input
+              type="text"
+              [(ngModel)]="newFilterValue[sheet.name]"
+              placeholder="Enter value"
+              class="filter-input"
+            />
+
+            <button (click)="addFilter(sheet)" class="btn-confirm">✔</button>
+            <button (click)="toggleFilterUI(sheet.name)" class="btn-cancel">✖</button>
+          </div>
+
+          <button
+            *ngIf="!showFilterUI[sheet.name]"
+            (click)="toggleFilterUI(sheet.name)"
+            class="add-filter-btn"
+          >
+            + Add Filter
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Virtual Scroll Table -->
+    <div class="table-wrapper">
+      <cdk-virtual-scroll-viewport itemSize="40" class="viewport">
+        <table class="preview-table">
+          <thead>
+            <tr>
+              <ng-container *ngFor="let col of sheet.columns">
+                <th>
+                  {{ col }}
+                  <span *ngIf="sheet.columnTypes">({{ sheet.columnTypes[col] }})</span>
+                </th>
+              </ng-container>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *cdkVirtualFor="let row of applyFilters(sheet)">
+              <ng-container *ngFor="let col of sheet.columns">
+                <td>{{ row[col] }}</td>
+              </ng-container>
+            </tr>
+          </tbody>
+        </table>
+      </cdk-virtual-scroll-viewport>
+    </div>
+  </div>
+</div>

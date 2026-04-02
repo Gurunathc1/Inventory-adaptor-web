@@ -1,0 +1,28 @@
+<div class="user-management-container">
+  <h2>👤 User Management</h2>
+
+  <div class="search-section">
+    <label>Select User Email:</label>
+    <select [(ngModel)]="selectedEmail" (change)="onEmailSelect()">
+      <option value="">-- Select Email --</option>
+      <option *ngFor="let email of usersEmails" [value]="email">{{ email }}</option>
+    </select>
+  </div>
+
+  <div *ngIf="message" class="message">{{ message }}</div>
+
+  <div *ngIf="user" class="user-card">
+    <h3>User Details</h3>
+    <p><strong>Name:</strong> {{ user.name }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Current Role:</strong> {{ user.role }}</p>
+
+    <div class="role-update">
+      <label>Update Role:</label>
+      <select [(ngModel)]="selectedRole">
+        <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+      </select>
+      <button (click)="updateRole()">Assign</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,370 @@
+.inventory-container {
+  max-width: 1000px;
+  margin: 20px auto;
+  font-family: 'Arial', sans-serif;
+  padding: 0 15px;
+}
+
+/* ===== Upload Section ===== */
+.upload-section {
+  padding: 25px 30px;
+  background: #6a9cce;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.upload-section h2 {
+  font-size: 1.8em;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* ===== File Input ===== */
+.file-input-label {
+  display: block;
+  width: 100%;
+  background: #fff;
+  border: 2px dashed #90a4ae;
+  border-radius: 12px;
+  padding: 14px;
+  cursor: pointer;
+  margin-bottom: 15px;
+  transition: all 0.3s;
+}
+
+.file-input-label:hover {
+  background: #e1f5fe;
+  border-color: #039be5;
+}
+
+.file-input-label input[type="file"] {
+  display: none;
+}
+
+.file-text {
+  font-size: 1em;
+  color: #333;
+}
+
+/* ===== Read & Sheet Row ===== */
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.read-btn {
+  padding: 10px 22px;
+  font-size: 1em;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: #039be5;
+  color: white;
+  transition: 0.3s;
+}
+
+.read-btn:hover:not(:disabled) {
+  background: #0277bd;
+}
+
+/* Sheet Selection */
+.sheet-select label {
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+.sheet-select select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #90a4ae;
+}
+
+/* ===== Filters Section ===== */
+.filters-section {
+  margin-bottom: 15px;
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.filters-section h4 {
+  margin-bottom: 10px;
+  color: #0277bd;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.filter-group input {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #90a4ae;
+  min-width: 150px;
+  transition: all 0.3s;
+}
+
+.filter-group input:focus {
+  outline: none;
+  border-color: #0277bd;
+  box-shadow: 0 0 6px rgba(2,119,189,0.2);
+}
+
+/* ===== Buttons ===== */
+.button-group {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.upload-btn {
+  background: #43a047;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 12px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+
+.upload-btn:hover:not(:disabled) {
+  background: #388e3c;
+}
+
+.chart-btn {
+  background: #fb8c00;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 12px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+
+.chart-btn:hover:not(:disabled) {
+  background: #f57c00;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.message {
+  margin-top: 12px;
+  font-weight: bold;
+  color: #d32f2f;
+}
+
+/* ===== Charts Section ===== */
+.charts-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.chart-card {
+  flex: 1 1 400px;
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* ===== Upload History Section ===== */
+.history-container {
+  margin-top: 30px;
+}
+
+.history-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.history-card {
+  flex: 1 1 250px;
+  background: #e3f2fd;
+  border-radius: 12px;
+  padding: 15px;
+  position: relative;
+  cursor: pointer;
+}
+
+.history-card.latest {
+  background: #c8e6c9;
+}
+
+.status-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 10px;
+  border-radius: 15px;
+  font-size: 0.85em;
+  font-weight: bold;
+  color: white;
+}
+
+.status-badge.success {
+  background: #43a047;
+}
+
+.status-badge.failure {
+  background: #e53935;
+}
+
+.toggle-btn {
+  padding: 3px 8px;
+  border: none;
+  border-radius: 6px;
+  background: #fb8c00;
+  color: white;
+  cursor: pointer;
+  font-size: 0.85em;
+  margin-left: 10px;
+}
+
+.toggle-btn:hover {
+  background: #f57c00;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .action-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .charts-container {
+    flex-direction: column;
+  }
+
+  .chart-card {
+    flex: 1 1 100%;
+  }
+
+  .history-grid {
+    flex-direction: column;
+  }
+
+  .filter-group {
+    flex-direction: column;
+  }
+}
+
+/* ===== Headers Preview Section ===== */
+.headers-container {
+  margin-top: 25px;
+  background: #f9f9f9;
+  border-radius: 12px;
+  padding: 15px 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.headers-container h3 {
+  color: #0277bd;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.headers-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+}
+
+.headers-list li {
+  background: #e3f2fd;
+  color: #333;
+  font-weight: 600;
+  padding: 8px 12px;
+  margin: 6px auto;
+  width: 60%;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.headers-list li:hover {
+  background: #bbdefb;
+  transform: scale(1.02);
+}
+
+/* Container for each sheet headers */
+div[ng-reflect-ng-for-of] {
+  margin-bottom: 20px;
+}
+
+/* Sheet title */
+h4 {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #0277bd;
+  margin-bottom: 8px;
+  border-bottom: 2px solid #0277bd;
+  padding-bottom: 4px;
+}
+
+/* Header list */
+ul {
+  list-style-type: none; /* Remove default bullets */
+  padding-left: 0;
+  margin: 0;
+}
+
+/* Each header item */
+li {
+  padding: 6px 10px;
+  margin-bottom: 4px;
+  background-color: #f0f4f8;
+  border-radius: 4px;
+  color: #333;
+  font-size: 1em;
+  transition: background-color 0.2s;
+}
+
+/* Hover effect */
+li:hover {
+  background-color: #dbe9f7;
+  cursor: default;
+}
+
+.db-info {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background-color: #e3f2fd;
+  border-left: 4px solid #0277bd;
+  color: #0277bd;
+  font-size: 0.95em;
+  border-radius: 4px;
+}
+
+
+.logout-btn {
+  padding: 8px 16px;
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background-color: #c0392b;
+}
+
+

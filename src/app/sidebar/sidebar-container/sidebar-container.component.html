@@ -1,0 +1,14 @@
+<div class="sidebar-layout">
+  <aside class="sidebar">
+    <ul>
+      <ng-container *ngFor="let route of routes">
+        <li *ngIf="canAccess(route)" (click)="navigate(route.path)">
+          {{ route.label }}
+        </li>
+      </ng-container>
+    </ul>
+  </aside>
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

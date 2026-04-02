@@ -1,0 +1,126 @@
+<div class="inventory-container">
+
+   <div class="logout-section" style="text-align: right; margin-bottom: 15px;">
+    <!-- <button class="logout-btn" (click)="logout()">Logout</button> -->
+  </div>
+  <!-- Upload Section -->
+  <div class="upload-section">
+    <h2>📦 Upload File</h2>
+
+    <label class="file-input-label">
+      <input type="file" (change)="onFileSelected($event)" />
+      <span class="file-text">{{ selectedFile?.name || 'Choose a file...' }}</span>
+    </label>
+
+    <div class="action-row">
+      <button class="read-btn" (click)="onReadSheets()" [disabled]="!selectedFile">
+        Read File
+      </button>
+
+      <!-- Sheet Selection -->
+      <div *ngIf="sheetNames?.length" class="sheet-select">
+        <label>Select Sheet:</label>
+        <select [(ngModel)]="selectedSheet">
+          <option value="">All Sheets</option>
+          <option *ngFor="let sheet of sheetNames" [value]="sheet">{{ sheet }}</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="filters-section">
+      <h4>Optional Filters</h4>
+      <div class="filter-group">
+        <input type="number" [(ngModel)]="filters['quantity']" placeholder="Minimum Quantity" />
+        <input type="number" [(ngModel)]="filters['price']" placeholder="Minimum Price" />
+      </div>
+    </div>
+
+    <div class="button-group">
+      <button class="upload-btn" (click)="onUpload()" [disabled]="loading || !selectedFile">
+        {{ loading ? 'Uploading...' : 'Upload' }}
+      </button>
+
+      <button class="chart-btn" (click)="showCharts()" [disabled]="loading || uploadedData.length === 0">
+        Show Data on Charts
+      </button>
+    </div>
+
+    <p *ngIf="message" class="message">{{ message }}</p>
+  </div>
+
+<!-- Headers Display -->
+<div *ngFor="let sheet of selectedSheet ? [selectedSheet] : getObjectKeys(sheetHeaders)">
+  <h4>{{ sheet }} Headers</h4>
+  <ul>
+    <li *ngFor="let header of sheetHeaders[sheet]" style="margin-bottom: 4px;">
+      {{ header }}
+    </li>
+  </ul>
+</div>
+
+  <!-- Charts Section -->
+  <div *ngIf="showChart" class="charts-container">
+    <div class="chart-card">
+      <h3>📊 Bar Chart</h3>
+      <canvas #barCanvas></canvas>
+    </div>
+
+    <div class="chart-card">
+      <h3>🥧 Pie Chart</h3>
+      <canvas #pieCanvas></canvas>
+    </div>
+  </div>
+
+  <!-- Upload History Section (Below Charts) -->
+  <div *ngIf="showChart" class="history-container">
+    <!-- Latest Upload Summary -->
+    <div *ngIf="latestUpload" class="history-section">
+      <h3>🕒 Latest Upload Summary</h3>
+      <div class="history-card latest" [title]="getTooltip(latestUpload)">
+        <h4>{{ latestUpload.fileName }}</h4>
+        <div class="history-info">
+          <p><strong>Total Rows:</strong> {{ latestUpload.totalRows }}</p>
+          <p><strong>Filtered:</strong> {{ latestUpload.filteredRows }}</p>
+          <p><strong>Transformed:</strong> {{ latestUpload.transformedRows }}</p>
+          <p class="timestamp">📅 {{ latestUpload.createdAt | date: 'medium' }}</p>
+        </div>
+        <span class="status-badge" [ngClass]="{'success': latestUpload.status==='success', 'failure': latestUpload.status==='failure'}">
+          {{ latestUpload.status | uppercase }}
+        </span>
+      </div>
+    </div>
+<div>
+    <p class="db-info">
+    ⚡ Data is saved in <strong>InventoryDB</strong> under the <strong>inventory</strong> collection.
+  </p>
+</div>
+
+    <!-- Previous Upload History -->
+    <div *ngIf="uploadHistory.length" class="history-section">
+      <h3>
+        📜 Previous Uploads
+        <button class="toggle-btn" (click)="toggleHistory()">
+          {{ showHistory ? 'Hide' : 'Show' }}
+        </button>
+      </h3>
+
+      <div *ngIf="showHistory" class="history-grid">
+        <div *ngFor="let h of uploadHistory" class="history-card" [title]="getTooltip(h)">
+          <h4>{{ h.fileName }}</h4>
+          <div class="history-info">
+            <p><strong>Total Rows:</strong> {{ h.totalRows }}</p>
+            <p><strong>Filtered:</strong> {{ h.filteredRows }}</p>
+            <p><strong>Transformed:</strong> {{ h.transformedRows }}</p>
+            <p class="timestamp">📅 {{ h.createdAt | date: 'short' }}</p>
+          </div>
+          <span class="status-badge" [ngClass]="{'success': h.status==='success', 'failure': h.status==='failure'}">
+            {{ h.status | uppercase }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

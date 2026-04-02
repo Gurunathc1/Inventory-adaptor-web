@@ -1,0 +1,136 @@
+/* Container */
+.user-management-container {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 25px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Title */
+.user-management-container h2 {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 25px;
+  color: #222;
+}
+
+/* Search Section */
+.search-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.search-section label {
+  font-weight: 500;
+  color: #555;
+}
+
+.search-section select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  transition: border 0.3s;
+}
+
+.search-section select:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+/* Message */
+.message {
+  margin-bottom: 20px;
+  padding: 10px 12px;
+  background: #e0f3ff;
+  color: #007bff;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+/* User Card */
+.user-card {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.user-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.user-card h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #222;
+}
+
+.user-card p {
+  font-size: 15px;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+/* Role Update Section */
+.role-update {
+  margin-top: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.role-update label {
+  font-weight: 500;
+  color: #555;
+}
+
+.role-update select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: border 0.3s;
+}
+
+.role-update select:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.role-update button {
+  background-color: #007bff;
+  color: #fff;
+  padding: 7px 16px;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.role-update button:hover {
+  background-color: #0056b3;
+  transform: translateY(-1px);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .role-update {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .role-update button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,92 @@
+.navbar {
+  height: 60px;
+  background-color: #1f2937; /* dark gray */
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  height: 40px;
+  width: 40px;
+  object-fit: contain;
+}
+
+.navbar-left h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.profile {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background-color: #374151;
+  transition: background-color 0.2s;
+}
+
+.profile:hover {
+  background-color: #4b5563;
+}
+
+.dropdown {
+  position: absolute;
+  top: 110%;            /* slightly below the profile box */
+  left: 50%;            /* center relative to parent */
+  transform: translateX(-50%); /* exact horizontal centering */
+  background-color: #111827;
+  padding: 12px;
+  border-radius: 8px;
+  min-width: 200px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  font-size: 0.9rem;
+  text-align: center;   /* center text inside dropdown */
+  z-index: 100;
+}
+
+
+.avatar {
+  height: 32px;
+  width: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+
+.logout-btn {
+  background-color: #ef4444; /* red */
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.logout-btn:hover {
+  background-color: #dc2626;
+}
